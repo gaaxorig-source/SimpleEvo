@@ -3,17 +3,7 @@ using UnityEngine;
 
 public class Brain : MonoBehaviour
 {
-    [SerializeField]
-    private UnitManager unitManager;
-
-    private Rigidbody2D rb;
-    private BoxCollider2D myCollider;
-    private GeneralGenetic myGens;
-
-    public Rigidbody2D RigidBody2D => rb;
-    public BoxCollider2D BoxCollider2D => myCollider;
-    public GeneralGenetic Gens => myGens;
-
+    private WakeUp wake;
     private Behavior[] allBehaviors;
 
     void Awake()
@@ -25,11 +15,9 @@ public class Brain : MonoBehaviour
         }
     }
 
-    void Start()
+    public void MyAwake(WakeUp wake)
     {
-        rb = GetComponent<Rigidbody2D>();
-        myCollider = GetComponent<BoxCollider2D>();
-        myGens = GetComponent<GeneralGenetic>();
+        this.wake = wake;
 
         InitBehavior();
     }
@@ -39,15 +27,16 @@ public class Brain : MonoBehaviour
         Behavior b = null;
         foreach (var behavior in allBehaviors)
         {
-            if (behavior.CanBeActive())
+            if (behavior.CanBeActive(wake.MyGens))
             {
                 behavior.enabled = true;
                 b = behavior;
+                b.MyAwake(wake);
                 break;
             }
         }
 
-        if (b == null) Destroy(this.gameObject);
+        if (b == null) Destroy(wake.gameObject);
         else
         {
             UnitManager.Sub(b);

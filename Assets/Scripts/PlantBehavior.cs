@@ -15,7 +15,6 @@ public class PlantBehavior : Behavior
     private Collider2D[] plantsCompetitorBuffer;
     private float scanCompetitorBatery = 0f;
 
-    [SerializeField]
     private LayerMask myMask;
 
 
@@ -23,13 +22,15 @@ public class PlantBehavior : Behavior
 
     public float concurents = 0;
 
-    public override bool CanBeActive()
+    public override bool CanBeActive(GeneralGenetic myGens)
     {
         return (myGens.IsPlant && !myGens.IsCarnivorous && !myGens.IsHerbivore);
     }
 
     protected override void OnAwake()
     {
+        myMask = wake.PlantBehaviorMask;
+
         plantsCompetitorBuffer = new Collider2D[32];
         if (sun == null)
         {

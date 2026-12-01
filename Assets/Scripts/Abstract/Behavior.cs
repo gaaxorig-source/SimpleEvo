@@ -3,6 +3,8 @@ using UnityEngine;
 
 public abstract class Behavior : MonoBehaviour
 {
+    protected WakeUp wake;
+
     public int managerIndex;
     protected GeneralGenetic myGens;
     protected Collider2D myCollider;
@@ -29,18 +31,17 @@ public abstract class Behavior : MonoBehaviour
     float adjustAccum = 0f;
     float adjustBatery = 0;
 
-    private void Awake()
+    public void MyAwake(WakeUp wake)
     {
-        myGens = GetComponent<GeneralGenetic>();
-        myCollider = GetComponent<Collider2D>();
-
+        this.wake = wake;
+        myGens = wake.MyGens;
+        myCollider = wake.MyCollider;
         OnAwake();
     }
 
     protected abstract void OnAwake(); 
     private void Start()
     {
-      
         energyPenaltyPersent = 0;
 
         speed = myGens.SpeedGen;
@@ -154,6 +155,6 @@ public abstract class Behavior : MonoBehaviour
     {
         return weight;
     }
-    public abstract bool CanBeActive();
+    public abstract bool CanBeActive(GeneralGenetic myGens);
 
 }

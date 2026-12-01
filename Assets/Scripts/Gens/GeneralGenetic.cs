@@ -1,28 +1,17 @@
 using UnityEngine;
 
-[RequireComponent(typeof(Brain))]
-public class GeneralGenetic : MonoBehaviour
+public class GeneralGenetic
 {
-    private Brain myBrain;
+    private WakeUp wake;
 
-
-    [SerializeField]
     private float mutationGen = 0.01f;
-    [SerializeField]
     private float energyMinuseGen = 0.0001f;
-    [SerializeField]
     private float weightGen = 1f;
-    [SerializeField]
     private float speedGen = 5f;
-    [SerializeField]
     private float devideImpulsGen = 0f;
-    [SerializeField]
     private float maxWeightChangeCountGen = 0;
-    [SerializeField]
     private float weightChangeCoeffGen = 0;
-    [SerializeField]
     private float weightChangeTriggerInPersentGen = 75;
-   [SerializeField]
     private float mutationRate = 0.01f;
 
     public float EnergyMinuseGen => energyMinuseGen;
@@ -43,13 +32,14 @@ public class GeneralGenetic : MonoBehaviour
     public bool IsPlant => isPlant;
     public bool IsHerbivore => isHerbivore;
 
-
-    private void Awake()
+    public void MyAwake(WakeUp wake)
     {
-        myBrain = GetComponent<Brain>();
-        myBrain.enabled = false;
+        this.wake = wake;
 
-        SpriteRenderer sr = GetComponent<SpriteRenderer>();
+        SpriteRenderer sr = wake.Sr;
+
+        mutationRate = mutationGen;
+
         Color color = sr.color;
         color.r += (mutationRate * Random.Range(-1, 2));
         color.g += (mutationRate * Random.Range(-1, 2));
@@ -99,16 +89,15 @@ public class GeneralGenetic : MonoBehaviour
             newScale.y += 0.1f;
             newScale.x -= 0.1f;
         }
-        transform.localScale = newScale;
+        wake.transform.localScale = newScale;
 
-        Rigidbody2D rb = GetComponent<Rigidbody2D>();
+        Rigidbody2D rb = wake.Rb;
         rb.mass = weightGen;
 
         maxWeightChangeCountGen += Random.Range(-1, 2);
         weightChangeCoeffGen += Random.Range(-1, 2) * mutationRate;
         weightChangeTriggerInPersentGen += Random.Range(-1, 2) * mutationRate;
 
-        myBrain.enabled = true;
     }
 
     public void DevideMoment()

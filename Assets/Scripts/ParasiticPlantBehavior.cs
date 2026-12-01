@@ -10,20 +10,20 @@ public class ParasiticPlantBehavior : Behavior
 
     private float scanVictimsBatery = 0;
     private Collider2D[] scanVictimsBuffer;
-    [SerializeField]
     private LayerMask victimMask;
 
     private PlantBehavior currentVictim;
     [SerializeField]
     private float parasiticUptake = 0;
 
-    public override bool CanBeActive()
+    public override bool CanBeActive(GeneralGenetic myGens)
     {
         return myGens.IsPlant && (!myGens.IsCarnivorous) && myGens.IsHerbivore;
     }
 
     protected override void OnAwake()
     {
+        victimMask = wake.PlantBehaviorMask;
         scanVictimsBuffer = new Collider2D[2];
     }
 

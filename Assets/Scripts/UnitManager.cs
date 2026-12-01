@@ -28,12 +28,15 @@ public class UnitManager : MonoBehaviour
         }
     }
 
+    float b = 0;
     void FixedUpdate()
     {
-        foreach (var unit in units)
+        for (int i = 0; i < units.Count; i++)
         {
-            unit.MyFixedUpdate(Time.fixedDeltaTime);
+            units[i].MyFixedUpdate(Time.fixedDeltaTime);
         }
+
+        
     }
 
     public static void Sub(Behavior b)
@@ -52,5 +55,31 @@ public class UnitManager : MonoBehaviour
         units[index] = units[units.Count - 1];
         units.RemoveAt(units.Count - 1);
         units[index].managerIndex = index;
+    }
+
+    public static void LogUnits()
+    {
+        if (units == null)
+        {
+            Debug.Log("units == null");
+            return;
+        }
+
+        Debug.Log($"units.Count = {units.Count}");
+
+        for (int i = 0; i < units.Count; i++)
+        {
+            var u = units[i];
+
+            if (u == null)
+            {
+                Debug.Log($"[{i}] <null>");
+                continue;
+            }
+
+            Debug.Log($"[{i}] name='{u.name}', managerIndex={u.managerIndex}, instanceID={u.GetEntityId()}, active={u.gameObject.activeInHierarchy}");
+        }
+
+        Debug.Log("------------------------------------------------------------");
     }
 }
