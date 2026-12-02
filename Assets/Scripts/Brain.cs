@@ -1,23 +1,31 @@
+using System.Collections.Generic;
 using Unity.VisualScripting;
 using UnityEngine;
 
-public class Brain : MonoBehaviour
+public class Brain
 {
     private WakeUp wake;
-    private Behavior[] allBehaviors;
 
-    void Awake()
-    {
-        allBehaviors = GetComponents<Behavior>();
-        foreach (var behavior in allBehaviors)
-        {
-            behavior.enabled = false;
-        }
-    }
+    public PlantBehavior plantBehavior { get; private set; }
+    public ParasiticPlantBehavior parasiticPlantBehavior { get; private set; }
+
+    private List<Behavior> allBehaviors;
+
+    public Behavior currentBehavior { get; private set; }
 
     public void MyAwake(WakeUp wake)
     {
         this.wake = wake;
+        if (allBehaviors == null)
+        {
+            allBehaviors = new List<Behavior>();
+
+            if (plantBehavior == null) plantBehavior = new PlantBehavior();
+            if (parasiticPlantBehavior == null) parasiticPlantBehavior = new ParasiticPlantBehavior();
+
+            allBehaviors.Add(plantBehavior);
+            allBehaviors.Add(parasiticPlantBehavior);
+        }
 
         InitBehavior();
     }
@@ -29,16 +37,16 @@ public class Brain : MonoBehaviour
         {
             if (behavior.CanBeActive(wake.MyGens))
             {
-                behavior.enabled = true;
                 b = behavior;
                 b.MyAwake(wake);
                 break;
             }
         }
 
-        if (b == null) Destroy(wake.gameObject);
+        if (b == null) GameObject.Destroy(wake.gameObject);
         else
         {
+            currentBehavior = b;
             UnitManager.Sub(b);
         }
     }

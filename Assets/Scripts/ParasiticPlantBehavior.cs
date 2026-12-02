@@ -29,17 +29,9 @@ public class ParasiticPlantBehavior : Behavior
 
     protected override void OnStart()
     {
-        if (mySpesGen == null)
-        {
-            mySpesGen = new SpesParasiticPlantGens();
-            Debug.Log("1");
-        }
-        else
-        {
-            mySpesGen = mySpesGen.Clone();
-            mySpesGen.Mutate(myGens);
-            Debug.Log("2");
-        }
+        mySpesGen = myGens.spesParasiticPlantGens;
+        mySpesGen.Mutate(myGens);
+        
         parasiticUptake = mySpesGen.ParasiticUptakeGen / weight;
 
         int layer = LayerMask.NameToLayer("PlantParasit");
@@ -102,9 +94,10 @@ public class ParasiticPlantBehavior : Behavior
 
         energy = energy / 2 - devideImpuls;
         plantMatter = 0f;
-        GameObject clone = Instantiate(gameObject, transform.position, transform.rotation);
-        ParasiticPlantBehavior cloneBehavior = clone.GetComponent<ParasiticPlantBehavior>();
-        cloneBehavior.SetSpesGen(mySpesGen);
+        GameObject clone = WakeUp.Instantiate(gameObject, transform.position, transform.rotation);
+        WakeUp cloneWake = clone.GetComponent<WakeUp>();
+        cloneWake.clone(wake);
+        ParasiticPlantBehavior cloneBehavior = cloneWake.MyBrain.parasiticPlantBehavior;
 
         energyPenaltyPersent += 10;
 
@@ -118,7 +111,7 @@ public class ParasiticPlantBehavior : Behavior
 
         if (count == 0) return;
 
-        currentVictim = scanVictimsBuffer[0].gameObject.GetComponent<PlantBehavior>();
+        currentVictim = scanVictimsBuffer[0].gameObject.GetComponent<WakeUp>().MyBrain.plantBehavior;
     }
 
     public void SetSpesGen(SpesParasiticPlantGens spesGen)

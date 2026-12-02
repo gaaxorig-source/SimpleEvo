@@ -24,11 +24,11 @@ public class UnitManager : MonoBehaviour
 
         foreach (var unit in units)
         {
-            unit.MyUpdate(Time.deltaTime);
+            unit.MyUpdate(Time.deltaTime); 
         }
     }
 
-    float b = 0;
+    //float b = 0;
     void FixedUpdate()
     {
         for (int i = 0; i < units.Count; i++)
@@ -77,7 +77,7 @@ public class UnitManager : MonoBehaviour
                 continue;
             }
 
-            Debug.Log($"[{i}] name='{u.name}', managerIndex={u.managerIndex}, instanceID={u.GetEntityId()}, active={u.gameObject.activeInHierarchy}");
+            //Debug.Log($"[{i}] name='{u.name}', managerIndex={u.managerIndex}, instanceID={u.GetEntityId()}, active={u.gameObject.activeInHierarchy}");
         }
 
         Debug.Log("------------------------------------------------------------");

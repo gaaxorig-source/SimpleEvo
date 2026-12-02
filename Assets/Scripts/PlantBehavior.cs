@@ -101,8 +101,10 @@ public class PlantBehavior : Behavior
         }
 
         energy = energy / 2 - devideImpuls;
-        GameObject clone = Instantiate(gameObject, transform.position, transform.rotation);
-        clone.GetComponent<Rigidbody2D>().AddForce(cloneImpuls * devideImpuls, ForceMode2D.Impulse);
+        GameObject clone = WakeUp.Instantiate(gameObject, transform.position, transform.rotation);
+        WakeUp cloneWake = clone.GetComponent<WakeUp>();
+        cloneWake.clone(wake);
+        cloneWake.Rb.AddForce(cloneImpuls * devideImpuls, ForceMode2D.Impulse);
 
         energyPenaltyPersent += 10;
 
@@ -128,7 +130,7 @@ public class PlantBehavior : Behavior
 
             concurents++;
 
-            Behavior concurent = collider.gameObject.GetComponent<PlantBehavior>();
+            Behavior concurent = collider.gameObject.GetComponent<WakeUp>().MyBrain.currentBehavior;
             plantBehaviorEnergyPenaltyPersent += 30 * (concurent.GetWeight() / weight);
 
             if (plantBehaviorEnergyPenaltyPersent > 100)

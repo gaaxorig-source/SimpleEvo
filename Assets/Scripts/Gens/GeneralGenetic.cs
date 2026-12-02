@@ -4,6 +4,8 @@ public class GeneralGenetic
 {
     private WakeUp wake;
 
+    public SpesParasiticPlantGens spesParasiticPlantGens {get; private set; }
+
     private float mutationGen = 0.01f;
     private float energyMinuseGen = 0.0001f;
     private float weightGen = 1f;
@@ -32,6 +34,36 @@ public class GeneralGenetic
     public bool IsPlant => isPlant;
     public bool IsHerbivore => isHerbivore;
 
+    public GeneralGenetic() { }
+
+    public GeneralGenetic(GeneralGenetic initialGen)
+    {
+        if (initialGen == null)
+            throw new System.ArgumentNullException(nameof(initialGen));
+
+        if (initialGen.spesParasiticPlantGens == null)
+        {
+            spesParasiticPlantGens = new SpesParasiticPlantGens();
+        } else
+        {
+            spesParasiticPlantGens = initialGen.spesParasiticPlantGens.Clone();
+        }
+
+        mutationGen = initialGen.mutationGen;
+        energyMinuseGen = initialGen.energyMinuseGen;
+        weightGen = initialGen.weightGen;
+        speedGen = initialGen.speedGen;
+        devideImpulsGen = initialGen.devideImpulsGen;
+        maxWeightChangeCountGen = initialGen.maxWeightChangeCountGen;
+        weightChangeCoeffGen = initialGen.weightChangeCoeffGen;
+        weightChangeTriggerInPersentGen = initialGen.weightChangeTriggerInPersentGen;
+        mutationRate = initialGen.mutationRate;
+
+        isCarnivorous = initialGen.isCarnivorous;
+        isPlant = initialGen.isPlant;
+        isHerbivore = initialGen.isHerbivore;
+
+    }
     public void MyAwake(WakeUp wake)
     {
         this.wake = wake;

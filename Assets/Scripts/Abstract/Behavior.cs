@@ -1,9 +1,14 @@
 using Unity.VisualScripting;
 using UnityEngine;
+using static UnityEngine.RuleTile.TilingRuleOutput;
+using Transform = UnityEngine.Transform;
 
-public abstract class Behavior : MonoBehaviour
+public abstract class Behavior
 {
     protected WakeUp wake;
+
+    public Transform transform { get; private set; }
+    public GameObject gameObject { get; private set; }
 
     public int managerIndex;
     protected GeneralGenetic myGens;
@@ -14,7 +19,7 @@ public abstract class Behavior : MonoBehaviour
     private static int cloneCount = 0;
 
     [SerializeField]
-    protected float energy;
+    protected float energy = 0.5f;
     protected float energyMinuse = 0.0001f;
     [SerializeField]
     protected float energyPenaltyPersent = 0;
@@ -36,7 +41,12 @@ public abstract class Behavior : MonoBehaviour
         this.wake = wake;
         myGens = wake.MyGens;
         myCollider = wake.MyCollider;
+
+        transform = wake.transform;
+        gameObject = wake.gameObject;
         OnAwake();
+
+        Start();
     }
 
     protected abstract void OnAwake(); 

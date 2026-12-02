@@ -699,9 +699,6 @@ GameObject:
   - component: {fileID: 1750727661}
   - component: {fileID: 1750727660}
   - component: {fileID: 1750727659}
-  - component: {fileID: 1750727665}
-  - component: {fileID: 1750727664}
-  - component: {fileID: 1750727667}
   - component: {fileID: 1750727668}
   m_Layer: 6
   m_Name: B
@@ -833,7 +830,7 @@ SpriteRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: 7482667652216324306, guid: 311925a002f4447b3a28927169b83ea6, type: 3}
-  m_Color: {r: 0, g: 0.6666667, b: 0, a: 1}
+  m_Color: {r: 0.22745098, g: 0.6666667, b: 0.23921569, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -858,63 +855,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1750727664
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1750727658}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6946b72ce1869f34ea2c43db0d3b2c23, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Brain
---- !u!114 &1750727665
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1750727658}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 28f0d55d7b8f28f48a2254bf1853fa05, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlantBehavior
-  managerIndex: 0
-  isDead: 0
-  energy: 1
-  energyPenaltyPersent: 0
-  allEnergyPenaltyPersent: 0
-  weight: 1
-  myMask:
-    serializedVersion: 2
-    m_Bits: 64
-  concurents: 0
---- !u!114 &1750727667
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1750727658}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3d4c8da506ec7a84da3b3054c139b3d8, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ParasiticPlantBehavior
-  managerIndex: 0
-  isDead: 0
-  energy: 1
-  energyPenaltyPersent: 0
-  allEnergyPenaltyPersent: 0
-  weight: 0
-  plantMatter: 0
-  victimMask:
-    serializedVersion: 2
-    m_Bits: 64
-  parasiticUptake: 0
 --- !u!114 &1750727668
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -927,6 +867,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2d8da6a548095d44ca2a74791b9dc33f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WakeUp
+  plantBehaviorMask:
+    serializedVersion: 2
+    m_Bits: 64
+  parasiticPlantBehaviorMask:
+    serializedVersion: 2
+    m_Bits: 128
 --- !u!1 &1755716893
 GameObject:
   m_ObjectHideFlags: 0
@@ -1078,9 +1024,6 @@ GameObject:
   - component: {fileID: 1929799451}
   - component: {fileID: 1929799450}
   - component: {fileID: 1929799449}
-  - component: {fileID: 1929799448}
-  - component: {fileID: 1929799447}
-  - component: {fileID: 1929799445}
   m_Layer: 6
   m_Name: A
   m_TagString: Untagged
@@ -1088,63 +1031,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 0
---- !u!114 &1929799445
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1929799444}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3d4c8da506ec7a84da3b3054c139b3d8, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ParasiticPlantBehavior
-  managerIndex: 0
-  isDead: 0
-  energy: 1
-  energyPenaltyPersent: 0
-  allEnergyPenaltyPersent: 0
-  weight: 0
-  plantMatter: 0
-  victimMask:
-    serializedVersion: 2
-    m_Bits: 64
-  parasiticUptake: 0
---- !u!114 &1929799447
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1929799444}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6946b72ce1869f34ea2c43db0d3b2c23, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Brain
---- !u!114 &1929799448
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1929799444}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 28f0d55d7b8f28f48a2254bf1853fa05, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlantBehavior
-  managerIndex: 0
-  isDead: 0
-  energy: 1
-  energyPenaltyPersent: 0
-  allEnergyPenaltyPersent: 0
-  weight: 1
-  myMask:
-    serializedVersion: 2
-    m_Bits: 0
-  concurents: 0
 --- !u!50 &1929799449
 Rigidbody2D:
   serializedVersion: 5

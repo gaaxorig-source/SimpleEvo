@@ -24,19 +24,23 @@ public class WakeUp : MonoBehaviour
     public LayerMask PlantBehaviorMask => plantBehaviorMask;
     public LayerMask ParasiticPlantBehaviorMask => parasiticPlantBehaviorMask;
 
-
-    private void Awake()
+    void Awake()
     {
-        if (myBrain == null) myBrain = GetComponent<Brain>();
         if (sr == null) sr = GetComponent<SpriteRenderer>();
         if (rb == null) rb = GetComponent<Rigidbody2D>();
         if (myCollider == null) myCollider = GetComponent<BoxCollider2D>();
-        if (myGens == null) myGens = new GeneralGenetic();
     }
-
     void Start()
     {
+        if (myBrain == null) myBrain = new Brain();
+        if (myGens == null) myGens = new GeneralGenetic();
+
         myGens.MyAwake(this);
         myBrain.MyAwake(this);
     }   
+
+    public void clone(WakeUp wake)
+    {
+        myGens = new GeneralGenetic(wake.myGens);
+    }
 }
