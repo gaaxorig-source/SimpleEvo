@@ -26,6 +26,8 @@ public class WakeUp : MonoBehaviour
 
     void Awake()
     {
+        currentBehavior = null;
+
         if (sr == null) sr = GetComponent<SpriteRenderer>();
         if (rb == null) rb = GetComponent<Rigidbody2D>();
         if (myCollider == null) myCollider = GetComponent<BoxCollider2D>();
@@ -42,5 +44,19 @@ public class WakeUp : MonoBehaviour
     public void clone(WakeUp wake)
     {
         myGens = new GeneralGenetic(wake.myGens);
+    }
+
+
+    // iNspector
+
+    [SerializeReference]
+    public Behavior currentBehavior;
+
+    public void SetCurrentBehavior(Behavior b)
+    {
+        if (currentBehavior == null)
+        {
+            currentBehavior = b;
+        }
     }
 }

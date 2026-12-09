@@ -1,4 +1,5 @@
 using NUnit.Framework;
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -17,9 +18,16 @@ public class UnitManager : MonoBehaviour
         for (int i = unSubbedUnits.Count - 1; i >= 0; i--)
         {
             Behavior behavior = unSubbedUnits[i];
-            Remove(behavior.managerIndex);
-            unSubbedUnits.RemoveAt(i);
             Destroy(behavior.gameObject);
+            Remove(behavior);
+            unSubbedUnits.RemoveAt(i);
+        }
+
+        b += Time.deltaTime;
+        if (b > 10)
+        {
+            b = 0;
+            LogUnits();
         }
 
         foreach (var unit in units)
@@ -28,15 +36,14 @@ public class UnitManager : MonoBehaviour
         }
     }
 
-    //float b = 0;
+    float b = 0;
     void FixedUpdate()
     {
         for (int i = 0; i < units.Count; i++)
         {
+            units[i].managerIndex = i;
             units[i].MyFixedUpdate(Time.fixedDeltaTime);
         }
-
-        
     }
 
     public static void Sub(Behavior b)
@@ -50,18 +57,20 @@ public class UnitManager : MonoBehaviour
         unSubbedUnits.Add(b);
     }
 
-    private static void Remove(int index)
+    private static void Remove(Behavior b)
     {
-        units[index] = units[units.Count - 1];
-        units.RemoveAt(units.Count - 1);
+        int index = b.managerIndex;       
+        int last = units.Count - 1;
+        units[index] = units[last];       
         units[index].managerIndex = index;
+        units.RemoveAt(last);
     }
 
     public static void LogUnits()
     {
         if (units == null)
         {
-            Debug.Log("units == null");
+            Debug.LogWarning("units == null");
             return;
         }
 
@@ -69,15 +78,21 @@ public class UnitManager : MonoBehaviour
 
         for (int i = 0; i < units.Count; i++)
         {
-            var u = units[i];
-
-            if (u == null)
+            try
             {
-                Debug.Log($"[{i}] <null>");
-                continue;
-            }
+                var u = units[i];
 
-            //Debug.Log($"[{i}] name='{u.name}', managerIndex={u.managerIndex}, instanceID={u.GetEntityId()}, active={u.gameObject.activeInHierarchy}");
+                if (u == null) { Debug.Log($"[{i}] <unit null>"); continue; }
+                if (u.Wake == null) { Debug.Log($"[{i}] <Wake null>"); continue; }
+                if (u.gameObject == null) { Debug.Log($"[{i}] <gameObject null>"); continue; }
+
+                Debug.Log($"[{i}] name='{u.Wake.name}', managerIndex={u.managerIndex}, " +
+                          $"instanceID={u.Wake.GetEntityId()}, active={u.gameObject.activeInHierarchy}");
+            }
+            catch (Exception e)
+            {
+                Debug.LogError($"[{i}] EXCEPTION: {e}");
+            }
         }
 
         Debug.Log("------------------------------------------------------------");

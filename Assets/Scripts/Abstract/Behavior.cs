@@ -3,9 +3,11 @@ using UnityEngine;
 using static UnityEngine.RuleTile.TilingRuleOutput;
 using Transform = UnityEngine.Transform;
 
+[System.Serializable]
 public abstract class Behavior
 {
     protected WakeUp wake;
+    public WakeUp Wake => wake;
 
     public Transform transform { get; private set; }
     public GameObject gameObject { get; private set; }

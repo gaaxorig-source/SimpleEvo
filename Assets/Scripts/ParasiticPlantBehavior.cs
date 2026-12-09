@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.UI;
 
+[System.Serializable]
 public class ParasiticPlantBehavior : Behavior
 {
     private SpesParasiticPlantGens mySpesGen;
@@ -8,7 +9,7 @@ public class ParasiticPlantBehavior : Behavior
     [SerializeField]
     private float plantMatter = 0;
 
-    private float scanVictimsBatery = 0;
+    private float scanVictimsBatery = 999;
     private Collider2D[] scanVictimsBuffer;
     private LayerMask victimMask;
 
@@ -97,7 +98,6 @@ public class ParasiticPlantBehavior : Behavior
         GameObject clone = WakeUp.Instantiate(gameObject, transform.position, transform.rotation);
         WakeUp cloneWake = clone.GetComponent<WakeUp>();
         cloneWake.clone(wake);
-        ParasiticPlantBehavior cloneBehavior = cloneWake.MyBrain.parasiticPlantBehavior;
 
         energyPenaltyPersent += 10;
 
@@ -109,7 +109,11 @@ public class ParasiticPlantBehavior : Behavior
         float radius = weight;
         int count = Physics2D.OverlapCircleNonAlloc(transform.position, radius, scanVictimsBuffer, victimMask);
 
-        if (count == 0) return;
+        if (count == 0)
+        {
+            currentVictim = null;
+            return;
+        }
 
         currentVictim = scanVictimsBuffer[0].gameObject.GetComponent<WakeUp>().MyBrain.plantBehavior;
     }

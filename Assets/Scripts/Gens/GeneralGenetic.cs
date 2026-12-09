@@ -73,10 +73,14 @@ public class GeneralGenetic
         mutationRate = mutationGen;
 
         Color color = sr.color;
-        color.r += (mutationRate * Random.Range(-1, 2));
-        color.g += (mutationRate * Random.Range(-1, 2));
-        color.b += (mutationRate * Random.Range(-1, 2));
+        color.r += mutationRate * Random.Range(-1, 2);
+        color.g += mutationRate * Random.Range(-1, 2);
+        color.b += mutationRate * Random.Range(-1, 2);
+        color.r = Mathf.Clamp01(color.r);
+        color.g = Mathf.Clamp01(color.g);
+        color.b = Mathf.Clamp01(color.b);
         sr.color = color;
+
 
         if (color.r > 0.4)
         {

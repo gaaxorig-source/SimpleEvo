@@ -39,6 +39,7 @@ public class Brain
             {
                 b = behavior;
                 b.MyAwake(wake);
+                wake.SetCurrentBehavior(b);
                 break;
             }
         }
