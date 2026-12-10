@@ -100,7 +100,7 @@ public class PlantBehavior : Behavior
             default: cloneImpuls = transform.position; break;
         }
 
-        energy = energy / 2 - devideImpuls;
+        energy = energy / 2 - Mathf.Abs(devideImpuls);
         GameObject clone = WakeUp.Instantiate(gameObject, transform.position, transform.rotation);
         WakeUp cloneWake = clone.GetComponent<WakeUp>();
         cloneWake.clone(wake);

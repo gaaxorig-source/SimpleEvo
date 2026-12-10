@@ -12,7 +12,7 @@ public class SpesParasiticPlantGens
     } 
     public void Mutate(GeneralGenetic gens)
     {
-        parasiticUptakeGen += Random.Range(-1, 2) * gens.MutationRate;
+        parasiticUptakeGen += Random.Range(-1, 2) * (gens.MutationRate * 0.1f);
 
         if (parasiticUptakeGen < 0)
         {
